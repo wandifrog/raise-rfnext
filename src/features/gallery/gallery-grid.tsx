@@ -82,7 +82,7 @@ export function GalleryGrid() {
               className={cn(
                 "glass cursor-pointer rounded-full px-4 py-1.5 font-heading text-[11px] font-semibold tracking-[0.25em] uppercase transition-all duration-300 outline-none focus-visible:ring-2 focus-visible:ring-ring/60",
                 active
-                  ? "neon-border-cyan text-neon-cyan text-glow-cyan"
+                  ? "neon-border-cyan text-neon-cyan glow-text-cyan"
                   : "text-muted-foreground hover:border-neon-cyan/40 hover:text-foreground",
               )}
             >

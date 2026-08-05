@@ -35,10 +35,10 @@ function RuleCard({ rule, accent }: { rule: GuildRule; accent: RuleAccent }) {
           <span
             className={cn(
               "font-heading text-4xl leading-none font-extrabold tabular-nums sm:text-5xl",
-              "bg-gradient-to-b bg-clip-text text-transparent",
+              "bg-linear-to-b bg-clip-text text-transparent",
               accent === "cyan"
-                ? "from-neon-cyan to-neon-blue text-glow-cyan"
-                : "from-neon-purple to-neon-magenta text-glow-purple",
+                ? "from-neon-cyan to-neon-blue glow-text-cyan"
+                : "from-neon-purple to-neon-magenta glow-text-purple",
             )}
           >
             {number}
@@ -46,7 +46,7 @@ function RuleCard({ rule, accent }: { rule: GuildRule; accent: RuleAccent }) {
           <span
             aria-hidden
             className={cn(
-              "mt-1 hidden h-8 w-px bg-gradient-to-b to-transparent sm:block",
+              "mt-1 hidden h-8 w-px bg-linear-to-b to-transparent sm:block",
               accent === "cyan" ? "from-neon-cyan/60" : "from-neon-purple/60",
             )}
           />
@@ -178,7 +178,7 @@ function JoinCta() {
       <div className="mt-8 flex flex-wrap items-center justify-center gap-4">
         <Button
           size="lg"
-          className="glow-cyan h-11 bg-gradient-to-r from-neon-blue to-neon-purple px-6 text-base font-semibold tracking-wider text-white uppercase hover:opacity-90"
+          className="glow-cyan h-11 bg-linear-to-r from-neon-blue to-neon-purple px-6 text-base font-semibold tracking-wider text-white uppercase hover:opacity-90"
           render={
             // biome-ignore lint/a11y/useAnchorContent: content comes from Button children
             <a

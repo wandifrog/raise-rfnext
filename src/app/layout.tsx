@@ -36,6 +36,11 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       className={`dark ${orbitron.variable} ${rajdhani.variable}`}
     >
       <body className="flex min-h-screen flex-col antialiased">
+        <noscript>
+          {/* Reveal/Stagger serialize their hidden initial state into SSR HTML;
+              without JS the animations never run, so force content visible. */}
+          <style>{`[style*="opacity:0"],[style*="opacity: 0"]{opacity:1!important;transform:none!important}`}</style>
+        </noscript>
         <SiteBackground />
         <Navbar />
         <main className="flex-1">{children}</main>

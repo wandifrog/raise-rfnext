@@ -18,7 +18,7 @@ export function FaqCta() {
       >
         <div
           aria-hidden
-          className="pointer-events-none absolute inset-0 rounded-xl bg-gradient-to-br from-neon-cyan/5 via-transparent to-neon-purple/10"
+          className="pointer-events-none absolute inset-0 rounded-xl bg-linear-to-br from-neon-cyan/5 via-transparent to-neon-purple/10"
         />
         <div className="relative">
           <h2 className="font-heading text-xl font-bold tracking-wider uppercase sm:text-2xl">

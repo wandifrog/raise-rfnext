@@ -19,7 +19,12 @@ import { cn } from "@/lib/utils";
 export function FaqAccordion() {
   return (
     <Stagger>
-      <Accordion defaultValue={[faqItems[0].id]} className="gap-3 sm:gap-4">
+      {/* keepMounted keeps closed answers in the SSR HTML for SEO/no-JS readers. */}
+      <Accordion
+        defaultValue={[faqItems[0].id]}
+        keepMounted
+        className="gap-3 sm:gap-4"
+      >
         {faqItems.map((item, index) => {
           const isCyan = index % 2 === 0;
           return (

@@ -13,7 +13,13 @@ type RevealProps = {
   once?: boolean;
 };
 
-/** Fade-up on scroll into view. Wrap any block that should animate in. */
+/**
+ * Fade-up on scroll into view. Wrap any block that should animate in.
+ *
+ * The initial (hidden) state is rendered identically on server and client so
+ * hydration never mismatches; reduced-motion users get an instant (0s),
+ * movement-free transition instead of a different initial state.
+ */
 export function Reveal({
   children,
   className,
@@ -25,20 +31,19 @@ export function Reveal({
   return (
     <motion.div
       className={className}
-      initial={reduced ? false : { opacity: 0, y }}
+      initial={{ opacity: 0, y: reduced ? 0 : y }}
       whileInView={{ opacity: 1, y: 0 }}
       viewport={{ once, margin: "-60px" }}
-      transition={{ duration: 0.6, delay, ease: [0.21, 0.72, 0.25, 1] }}
+      transition={
+        reduced
+          ? { duration: 0 }
+          : { duration: 0.6, delay, ease: [0.21, 0.72, 0.25, 1] }
+      }
     >
       {children}
     </motion.div>
   );
 }
-
-const staggerContainer: Variants = {
-  hidden: {},
-  visible: { transition: { staggerChildren: 0.09 } },
-};
 
 const staggerItem: Variants = {
   hidden: { opacity: 0, y: 22 },
@@ -47,6 +52,11 @@ const staggerItem: Variants = {
     y: 0,
     transition: { duration: 0.55, ease: [0.21, 0.72, 0.25, 1] },
   },
+};
+
+const staggerItemReduced: Variants = {
+  hidden: { opacity: 0 },
+  visible: { opacity: 1, transition: { duration: 0 } },
 };
 
 type StaggerProps = {
@@ -60,8 +70,11 @@ export function Stagger({ children, className }: StaggerProps) {
   return (
     <motion.div
       className={className}
-      variants={staggerContainer}
-      initial={reduced ? "visible" : "hidden"}
+      variants={{
+        hidden: {},
+        visible: { transition: { staggerChildren: reduced ? 0 : 0.09 } },
+      }}
+      initial="hidden"
       whileInView="visible"
       viewport={{ once: true, margin: "-60px" }}
     >
@@ -71,8 +84,12 @@ export function Stagger({ children, className }: StaggerProps) {
 }
 
 export function StaggerItem({ children, className }: StaggerProps) {
+  const reduced = useReducedMotion();
   return (
-    <motion.div className={className} variants={staggerItem}>
+    <motion.div
+      className={className}
+      variants={reduced ? staggerItemReduced : staggerItem}
+    >
       {children}
     </motion.div>
   );

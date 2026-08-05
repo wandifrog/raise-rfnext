@@ -34,7 +34,7 @@ Custom utilities:
 | `glass-strong` | more opaque variant (nav, sheets, modals) |
 | `neon-border-cyan` / `neon-border-purple` | 1px neon border + outer/inner glow |
 | `glow-cyan` / `glow-purple` | box-shadow glow |
-| `text-glow-cyan` / `text-glow-purple` | neon text-shadow |
+| `glow-text-cyan` / `glow-text-purple` | neon text-shadow |
 | `text-gradient-neon` | cyan→blue→purple gradient text (hero/page titles) |
 | `bg-grid` | sci-fi grid lines background |
 | `hover-glow` | on hover: glow + lift `-translate-y-0.5` (already on GlowCard) |

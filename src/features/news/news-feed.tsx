@@ -120,7 +120,7 @@ function FeaturedNewsCard({ item }: { item: NewsItem }) {
             <CategoryBadge category={item.category} />
             <NewsDate date={item.date} />
           </div>
-          <h2 className="text-glow-cyan mt-4 font-heading text-xl font-bold tracking-wider uppercase sm:text-2xl md:text-3xl">
+          <h2 className="glow-text-cyan mt-4 font-heading text-xl font-bold tracking-wider uppercase sm:text-2xl md:text-3xl">
             {item.title}
           </h2>
           <p className="mt-4 max-w-2xl text-base text-muted-foreground md:text-lg">

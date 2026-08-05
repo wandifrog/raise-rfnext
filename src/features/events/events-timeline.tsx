@@ -40,7 +40,7 @@ export function EventsTimeline() {
     <div className="relative mx-auto max-w-5xl">
       <div
         aria-hidden
-        className="absolute inset-y-2 left-4 w-px bg-gradient-to-b from-neon-cyan via-neon-blue to-neon-purple sm:left-5"
+        className="absolute inset-y-2 left-4 w-px bg-linear-to-b from-neon-cyan via-neon-blue to-neon-purple sm:left-5"
       />
       <Stagger className="space-y-8 md:space-y-10">
         {timelineEvents.map((event, index) => {
@@ -76,8 +76,8 @@ export function EventsTimeline() {
                         className={cn(
                           "font-heading text-lg font-bold tracking-wider uppercase sm:text-xl",
                           accent === "cyan"
-                            ? "text-neon-cyan text-glow-cyan"
-                            : "text-neon-purple text-glow-purple",
+                            ? "text-neon-cyan glow-text-cyan"
+                            : "text-neon-purple glow-text-purple",
                         )}
                       >
                         {event.title}

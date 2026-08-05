@@ -60,8 +60,8 @@ export function CountdownTimer({
               className={cn(
                 "font-heading text-2xl font-bold tabular-nums sm:text-3xl",
                 accent === "cyan"
-                  ? "text-neon-cyan text-glow-cyan"
-                  : "text-neon-purple text-glow-purple",
+                  ? "text-neon-cyan glow-text-cyan"
+                  : "text-neon-purple glow-text-purple",
               )}
             >
               {String(values[i]).padStart(2, "0")}

@@ -35,7 +35,7 @@ export default function NewsPage() {
           <span className="font-heading text-[11px] font-semibold tracking-[0.3em] text-neon-purple uppercase">
             Live Feed
           </span>
-          <h2 className="text-glow-purple mt-3 font-heading text-2xl font-bold tracking-wider uppercase md:text-3xl">
+          <h2 className="glow-text-purple mt-3 font-heading text-2xl font-bold tracking-wider uppercase md:text-3xl">
             Real-Time Intel on Discord
           </h2>
           <p className="mx-auto mt-4 max-w-xl text-muted-foreground">

@@ -76,7 +76,7 @@ export default function EnhancementPage() {
           >
             <div
               aria-hidden
-              className="pointer-events-none absolute inset-0 bg-gradient-to-r from-destructive/15 via-transparent to-destructive/10"
+              className="pointer-events-none absolute inset-0 bg-linear-to-r from-destructive/15 via-transparent to-destructive/10"
             />
             <div className="relative flex items-start gap-4">
               <span className="flex size-11 shrink-0 items-center justify-center rounded-lg border border-destructive/50 bg-destructive/15 text-destructive">

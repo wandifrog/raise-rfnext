@@ -42,8 +42,8 @@ export function CountdownSection() {
                       className={cn(
                         "font-heading text-xl font-bold tracking-wider uppercase sm:text-2xl",
                         isCyan
-                          ? "text-neon-cyan text-glow-cyan"
-                          : "text-neon-purple text-glow-purple",
+                          ? "text-neon-cyan glow-text-cyan"
+                          : "text-neon-purple glow-text-purple",
                       )}
                     >
                       {event.title}

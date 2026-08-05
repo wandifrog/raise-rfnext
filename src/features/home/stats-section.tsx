@@ -44,8 +44,8 @@ export function StatsSection() {
                       className={cn(
                         "font-heading text-2xl font-bold tracking-wider tabular-nums uppercase sm:text-3xl",
                         isCyan
-                          ? "text-neon-cyan text-glow-cyan"
-                          : "text-neon-purple text-glow-purple",
+                          ? "text-neon-cyan glow-text-cyan"
+                          : "text-neon-purple glow-text-purple",
                       )}
                     >
                       {stat.value}

@@ -53,7 +53,7 @@ export function FinalCtaSection() {
               <div className="mt-8 flex justify-center">
                 <Button
                   size="lg"
-                  className="h-11 bg-gradient-to-r from-neon-cyan via-neon-blue to-neon-purple px-6 font-heading text-base font-bold tracking-wider text-background uppercase glow-cyan transition-all hover:opacity-90 hover:brightness-110"
+                  className="h-11 bg-linear-to-r from-neon-cyan via-neon-blue to-neon-purple px-6 font-heading text-base font-bold tracking-wider text-background uppercase glow-cyan transition-all hover:opacity-90 hover:brightness-110"
                   render={
                     // biome-ignore lint/a11y/useAnchorContent: content comes from Button children
                     <a

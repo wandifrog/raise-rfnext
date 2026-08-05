@@ -221,13 +221,13 @@
   box-shadow: 0 0 24px color-mix(in oklch, var(--neon-purple) 40%, transparent);
 }
 
-@utility text-glow-cyan {
+@utility glow-text-cyan {
   text-shadow:
     0 0 10px color-mix(in oklch, var(--neon-cyan) 60%, transparent),
     0 0 40px color-mix(in oklch, var(--neon-cyan) 35%, transparent);
 }
 
-@utility text-glow-purple {
+@utility glow-text-purple {
   text-shadow:
     0 0 10px color-mix(in oklch, var(--neon-purple) 65%, transparent),
     0 0 40px color-mix(in oklch, var(--neon-purple) 40%, transparent);

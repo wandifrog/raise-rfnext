@@ -33,9 +33,10 @@ export function EventStatusBadge({
   const [status, setStatus] = useState<EventStatus | null>(null);
 
   useEffect(() => {
+    // 1s tick keeps the badge in lockstep with CountdownTimer at event boundaries.
     const update = () => setStatus(getEventStatus(event, Date.now()));
     update();
-    const id = setInterval(update, 30_000);
+    const id = setInterval(update, 1_000);
     return () => clearInterval(id);
   }, [event]);
 

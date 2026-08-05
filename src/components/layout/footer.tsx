@@ -38,9 +38,9 @@ export function Footer() {
         </div>
 
         <nav aria-label="Footer">
-          <h3 className="font-heading text-xs font-semibold tracking-[0.3em] text-neon-cyan uppercase">
+          <p className="font-heading text-xs font-semibold tracking-[0.3em] text-neon-cyan uppercase">
             Navigation
-          </h3>
+          </p>
           <ul className="mt-3 grid grid-cols-2 gap-2 text-sm">
             {footerLinks.map((link) => (
               <li key={link.href}>
@@ -56,16 +56,16 @@ export function Footer() {
         </nav>
 
         <div>
-          <h3 className="font-heading text-xs font-semibold tracking-[0.3em] text-neon-purple uppercase">
+          <p className="font-heading text-xs font-semibold tracking-[0.3em] text-neon-purple uppercase">
             Community
-          </h3>
+          </p>
           <a
             href={site.discordUrl}
             target="_blank"
             rel="noopener noreferrer"
             className="mt-3 inline-flex items-center gap-2 text-sm text-muted-foreground transition-colors hover:text-neon-purple"
           >
-            Discord Server Guild Raise
+            Raise Guild Discord Server
             <ExternalLink className="size-3.5" />
           </a>
           <p className="mt-4 text-xs text-muted-foreground/70">

@@ -53,7 +53,7 @@ export function SuccessRateBar({ rate }: SuccessRateBarProps) {
         className="h-1.5 flex-1 overflow-hidden rounded-full bg-muted/60"
       >
         <div
-          className={cn("h-full rounded-full bg-gradient-to-r", tier.bar)}
+          className={cn("h-full rounded-full bg-linear-to-r", tier.bar)}
           style={{ width: `${rate}%` }}
         />
       </div>

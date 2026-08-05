@@ -9,7 +9,7 @@ import { StatsSection } from "@/features/home/stats-section";
 import { site } from "@/lib/guild-data";
 
 export const metadata: Metadata = {
-  title: "Home",
+  title: { absolute: site.title },
   description: site.description,
 };
 
