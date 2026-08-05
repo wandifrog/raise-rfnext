@@ -91,271 +91,32 @@ export type EnhancementRow = {
   level: number;
   label: string;
   successRate: number;
-  breakChance: number;
-  materialCost: string;
 };
 
+/**
+ * Official in-game rates: +1 through +5 are guaranteed, then the odds drop
+ * per level down to 35% at +12. Identical for every equipment type.
+ */
+const baseEnhancementRates: EnhancementRow[] = [
+  { level: 1, label: "+1", successRate: 100 },
+  { level: 2, label: "+2", successRate: 100 },
+  { level: 3, label: "+3", successRate: 100 },
+  { level: 4, label: "+4", successRate: 100 },
+  { level: 5, label: "+5", successRate: 100 },
+  { level: 6, label: "+6", successRate: 85 },
+  { level: 7, label: "+7", successRate: 70 },
+  { level: 8, label: "+8", successRate: 55 },
+  { level: 9, label: "+9", successRate: 50 },
+  { level: 10, label: "+10", successRate: 45 },
+  { level: 11, label: "+11", successRate: 40 },
+  { level: 12, label: "+12", successRate: 35 },
+];
+
 export const enhancementRates: Record<EquipmentType, EnhancementRow[]> = {
-  weapon: [
-    {
-      level: 1,
-      label: "+1",
-      successRate: 100,
-      breakChance: 0,
-      materialCost: "1x Talic",
-    },
-    {
-      level: 2,
-      label: "+2",
-      successRate: 100,
-      breakChance: 0,
-      materialCost: "1x Talic",
-    },
-    {
-      level: 3,
-      label: "+3",
-      successRate: 90,
-      breakChance: 0,
-      materialCost: "2x Talic",
-    },
-    {
-      level: 4,
-      label: "+4",
-      successRate: 70,
-      breakChance: 0,
-      materialCost: "2x Talic",
-    },
-    {
-      level: 5,
-      label: "+5",
-      successRate: 50,
-      breakChance: 5,
-      materialCost: "3x Talic",
-    },
-    {
-      level: 6,
-      label: "+6",
-      successRate: 35,
-      breakChance: 10,
-      materialCost: "3x Talic",
-    },
-    {
-      level: 7,
-      label: "+7",
-      successRate: 20,
-      breakChance: 15,
-      materialCost: "4x Talic",
-    },
-    {
-      level: 8,
-      label: "+8",
-      successRate: 10,
-      breakChance: 20,
-      materialCost: "5x Talic",
-    },
-    {
-      level: 9,
-      label: "+9",
-      successRate: 5,
-      breakChance: 25,
-      materialCost: "6x Talic",
-    },
-  ],
-  armor: [
-    {
-      level: 1,
-      label: "+1",
-      successRate: 100,
-      breakChance: 0,
-      materialCost: "1x Talic",
-    },
-    {
-      level: 2,
-      label: "+2",
-      successRate: 100,
-      breakChance: 0,
-      materialCost: "1x Talic",
-    },
-    {
-      level: 3,
-      label: "+3",
-      successRate: 92,
-      breakChance: 0,
-      materialCost: "2x Talic",
-    },
-    {
-      level: 4,
-      label: "+4",
-      successRate: 75,
-      breakChance: 0,
-      materialCost: "2x Talic",
-    },
-    {
-      level: 5,
-      label: "+5",
-      successRate: 55,
-      breakChance: 4,
-      materialCost: "3x Talic",
-    },
-    {
-      level: 6,
-      label: "+6",
-      successRate: 40,
-      breakChance: 8,
-      materialCost: "3x Talic",
-    },
-    {
-      level: 7,
-      label: "+7",
-      successRate: 24,
-      breakChance: 12,
-      materialCost: "4x Talic",
-    },
-    {
-      level: 8,
-      label: "+8",
-      successRate: 12,
-      breakChance: 18,
-      materialCost: "5x Talic",
-    },
-    {
-      level: 9,
-      label: "+9",
-      successRate: 6,
-      breakChance: 22,
-      materialCost: "6x Talic",
-    },
-  ],
-  shield: [
-    {
-      level: 1,
-      label: "+1",
-      successRate: 100,
-      breakChance: 0,
-      materialCost: "1x Talic",
-    },
-    {
-      level: 2,
-      label: "+2",
-      successRate: 100,
-      breakChance: 0,
-      materialCost: "1x Talic",
-    },
-    {
-      level: 3,
-      label: "+3",
-      successRate: 88,
-      breakChance: 0,
-      materialCost: "2x Talic",
-    },
-    {
-      level: 4,
-      label: "+4",
-      successRate: 68,
-      breakChance: 0,
-      materialCost: "2x Talic",
-    },
-    {
-      level: 5,
-      label: "+5",
-      successRate: 48,
-      breakChance: 6,
-      materialCost: "3x Talic",
-    },
-    {
-      level: 6,
-      label: "+6",
-      successRate: 33,
-      breakChance: 11,
-      materialCost: "3x Talic",
-    },
-    {
-      level: 7,
-      label: "+7",
-      successRate: 18,
-      breakChance: 16,
-      materialCost: "4x Talic",
-    },
-    {
-      level: 8,
-      label: "+8",
-      successRate: 9,
-      breakChance: 21,
-      materialCost: "5x Talic",
-    },
-    {
-      level: 9,
-      label: "+9",
-      successRate: 4,
-      breakChance: 26,
-      materialCost: "6x Talic",
-    },
-  ],
-  accessory: [
-    {
-      level: 1,
-      label: "+1",
-      successRate: 100,
-      breakChance: 0,
-      materialCost: "1x Jewel",
-    },
-    {
-      level: 2,
-      label: "+2",
-      successRate: 95,
-      breakChance: 0,
-      materialCost: "1x Jewel",
-    },
-    {
-      level: 3,
-      label: "+3",
-      successRate: 82,
-      breakChance: 0,
-      materialCost: "2x Jewel",
-    },
-    {
-      level: 4,
-      label: "+4",
-      successRate: 62,
-      breakChance: 5,
-      materialCost: "2x Jewel",
-    },
-    {
-      level: 5,
-      label: "+5",
-      successRate: 42,
-      breakChance: 10,
-      materialCost: "3x Jewel",
-    },
-    {
-      level: 6,
-      label: "+6",
-      successRate: 28,
-      breakChance: 14,
-      materialCost: "3x Jewel",
-    },
-    {
-      level: 7,
-      label: "+7",
-      successRate: 15,
-      breakChance: 18,
-      materialCost: "4x Jewel",
-    },
-    {
-      level: 8,
-      label: "+8",
-      successRate: 7,
-      breakChance: 24,
-      materialCost: "5x Jewel",
-    },
-    {
-      level: 9,
-      label: "+9",
-      successRate: 3,
-      breakChance: 30,
-      materialCost: "6x Jewel",
-    },
-  ],
+  weapon: baseEnhancementRates,
+  armor: baseEnhancementRates,
+  shield: baseEnhancementRates,
+  accessory: baseEnhancementRates,
 };
 
 export const enhancementWarning =
@@ -464,10 +225,10 @@ export const newsItems: NewsItem[] = [
     category: "Update",
     date: "2026-07-28",
     excerpt:
-      "The latest patch changes success rates for +5 and above. The Enhancement Rate page has been updated to match patch 3.2 data.",
+      "The latest patch changes success rates for +6 and above. The Enhancement Rate page has been updated to match patch 3.2 data.",
     highlights: [
-      "Rates +5 through +9 adjusted",
-      "New break chance for accessories",
+      "+1 to +5 now guaranteed (100%)",
+      "Rates +6 through +12 adjusted",
       "Double talic drop event until August 15",
     ],
   },

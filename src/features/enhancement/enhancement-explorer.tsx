@@ -67,8 +67,7 @@ export function EnhancementExplorer() {
     (row) =>
       normalizedQuery === "" ||
       row.label.toLowerCase().includes(normalizedQuery) ||
-      equipmentLabels[row.equipment].toLowerCase().includes(normalizedQuery) ||
-      row.materialCost.toLowerCase().includes(normalizedQuery),
+      equipmentLabels[row.equipment].toLowerCase().includes(normalizedQuery),
   );
 
   const showEquipmentColumn = filter === "all";
@@ -129,7 +128,7 @@ export function EnhancementExplorer() {
 
         <GlowCard accent="cyan" corners hover={false} className="p-2 sm:p-4">
           {rows.length > 0 ? (
-            <Table className="min-w-150">
+            <Table className="min-w-120">
               <TableHeader>
                 <TableRow className="border-border/60 hover:bg-transparent">
                   <TableHead className={headClass}>Enhancement</TableHead>
@@ -137,8 +136,6 @@ export function EnhancementExplorer() {
                     <TableHead className={headClass}>Equipment</TableHead>
                   )}
                   <TableHead className={headClass}>Success Rate</TableHead>
-                  <TableHead className={headClass}>Break Chance</TableHead>
-                  <TableHead className={headClass}>Material Cost</TableHead>
                 </TableRow>
               </TableHeader>
               <TableBody>
@@ -165,20 +162,6 @@ export function EnhancementExplorer() {
                     <TableCell className="py-3">
                       <SuccessRateBar rate={row.successRate} />
                     </TableCell>
-                    <TableCell className="py-3">
-                      {row.breakChance > 0 ? (
-                        <span className="font-semibold text-destructive tabular-nums">
-                          {row.breakChance}%
-                        </span>
-                      ) : (
-                        <span className="text-muted-foreground tabular-nums">
-                          0%
-                        </span>
-                      )}
-                    </TableCell>
-                    <TableCell className="py-3 text-muted-foreground">
-                      {row.materialCost}
-                    </TableCell>
                   </TableRow>
                 ))}
               </TableBody>
@@ -197,7 +180,7 @@ export function EnhancementExplorer() {
                   &ldquo;{query}&rdquo;
                 </span>
                 . Try another keyword, e.g. &ldquo;+7&rdquo; or
-                &ldquo;Talic&rdquo;.
+                &ldquo;Weapon&rdquo;.
               </p>
               <Button
                 variant="outline"

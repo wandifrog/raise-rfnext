@@ -21,7 +21,7 @@ import { enhancementWarning } from "@/lib/guild-data";
 export const metadata: Metadata = {
   title: "Enhancement Rate",
   description:
-    "RF Online Next enhancement reference table for Guild RAISE members — success rates, break chances, and material costs from +1 to +9 for weapons, armor, shields, and accessories.",
+    "RF Online Next enhancement reference table for Guild RAISE members — success rates from +1 to +12 for weapons, armor, shields, and accessories.",
 };
 
 type EnhancementTip = {
@@ -35,9 +35,9 @@ type EnhancementTip = {
 const enhancementTips: EnhancementTip[] = [
   {
     id: "safe-zone",
-    title: "Safe Zone +1 to +4",
+    title: "Safe Zone +1 to +5",
     description:
-      "Levels +1 through +4 have high success rates and a 0% break chance. Push all your gear to +4 first before gambling on higher levels.",
+      "Levels +1 through +5 are guaranteed at 100%. Push all your gear to +5 first before gambling on higher levels.",
     icon: ShieldCheck,
     accent: "cyan",
   },
@@ -45,15 +45,15 @@ const enhancementTips: EnhancementTip[] = [
     id: "event-talic",
     title: "Leverage Double Talic Events",
     description:
-      "Only push +5 and above while a double Talic drop event is active. Twice the materials means more attempts without draining your inventory.",
+      "Only push +6 and above while a double Talic drop event is active. Twice the materials means more attempts without draining your inventory.",
     icon: CalendarClock,
     accent: "purple",
   },
   {
     id: "backup-gear",
-    title: "Prep Backup Gear",
+    title: "Budget the Long Push",
     description:
-      "Break chance kicks in at +5 and above. Always have backup gear and a material stockpile ready before enhancing — never gamble while tilted.",
+      "The real gamble starts at +6 (85%) and drops to 35% at +12. Stockpile materials for multiple attempts before you commit — never gamble while tilted.",
     icon: Layers,
     accent: "cyan",
   },
@@ -65,7 +65,7 @@ export default function EnhancementPage() {
       <PageHeader
         eyebrow="Guild Intel"
         title="Enhancement Rate"
-        description="Success rate, break chance, and material cost data for enhancements +1 through +9 — mandatory reading before pushing your gear to the next level."
+        description="Success rate data for enhancements +1 through +12 — mandatory reading before pushing your gear to the next level."
       />
 
       <div className="space-y-12 md:space-y-16">
