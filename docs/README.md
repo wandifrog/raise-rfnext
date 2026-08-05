@@ -67,6 +67,9 @@ Documentation map:
   - ownership, retention, lifecycle, compatibility, and sensitive-data handling rules
 - `docs/features/`
   - one file per durable feature area
+  - `docs/features/guild-site.md` — the RAISE guild website (all routes, data layer, invariants)
+- `docs/design-system/DESIGN_SYSTEM.md`
+  - binding UI/design contract for the RAISE guild site (theme, utilities, shared components, page conventions)
 - `docs/architecture/`
   - deeper architecture notes when one file is not enough
   - include ADRs under `docs/architecture/adr/` when major decisions need durable rationale

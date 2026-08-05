@@ -70,13 +70,16 @@ const roleBadgeClass: Record<MemberRole, string> = {
   Member: "border-border bg-muted/40 text-muted-foreground",
 };
 
-/** 1250000 -> "1.25M", 980000 -> "980K". */
+/** 1250000 -> "1.25M", 980000 -> "980K", 398 -> "398". */
 function formatCombatPower(cp: number): string {
   if (cp >= 1_000_000) {
     const millions = (cp / 1_000_000).toFixed(2).replace(/\.?0+$/, "");
     return `${millions}M`;
   }
-  return `${Math.round(cp / 1_000)}K`;
+  if (cp >= 10_000) {
+    return `${Math.round(cp / 1_000)}K`;
+  }
+  return String(cp);
 }
 
 function compareMembers(a: GuildMember, b: GuildMember, key: SortKey): number {

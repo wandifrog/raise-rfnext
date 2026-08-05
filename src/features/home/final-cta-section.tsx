@@ -46,9 +46,9 @@ export function FinalCtaSection() {
               </h2>
               <p className="mx-auto mt-5 max-w-2xl text-muted-foreground md:text-lg">
                 We're recruiting the best warriors to strengthen our ranks.{" "}
-                {cpRequirement}, active in Guild War and weekly raids, and
-                ready to coordinate via voice channel. Slots are limited —
-                apply now on Discord!
+                {cpRequirement}, active in Guild War and weekly raids, and ready
+                to coordinate via voice channel. Slots are limited — apply now
+                on Discord!
               </p>
               <div className="mt-8 flex justify-center">
                 <Button

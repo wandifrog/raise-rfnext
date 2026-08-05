@@ -14,7 +14,7 @@ import { guildMembers, memberClasses } from "@/lib/guild-data";
 export const metadata: Metadata = {
   title: "Guild Members",
   description:
-    "The full Guild Raise roster in RF Online Next — check every member's class, Combat Power, role, and online status.",
+    "The Guild Raise roster in RF Online Next — check every member's class, Combat Power, role, and online status.",
 };
 
 const totalMembers = guildMembers.length;
@@ -26,9 +26,9 @@ const classCount = memberClasses.length;
 const summaryChips = [
   {
     id: "total",
-    label: "Total Member",
-    value: String(totalMembers),
-    hint: "Active guild roster",
+    label: "Total Members",
+    value: "45/50",
+    hint: `Top ${totalMembers} featured below`,
     icon: Users,
     accent: "cyan" as const,
   },
@@ -56,7 +56,7 @@ export default function MembersPage() {
       <PageHeader
         eyebrow="Roster"
         title="Guild Members"
-        description="The complete RAISE army roster. Search by nickname, filter by class, and track every member's Combat Power and online status."
+        description="The RAISE war roster. Search by nickname, filter by class, and track every member's Combat Power and online status."
       />
 
       <Stagger className="grid gap-4 sm:grid-cols-3">
